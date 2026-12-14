@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potato Bot Terminal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #0c0a08;
+    background-image:
+      linear-gradient(rgba(255,176,32,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,176,32,.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    color: #f5f0e6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .kicker { color: #ffb020; letter-spacing: .35em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(44px, 9vw, 104px); line-height: .95; margin: 16px 0 12px; text-transform: uppercase; }
+  h1 span { color: #ffb020; }
+  .sub { font-size: clamp(18px, 3vw, 26px); color: #cfc4ae; max-width: 760px; line-height: 1.45; }
+  .term {
+    margin-top: 40px; background: #171208; border: 3px solid #ffb020; border-radius: 18px;
+    padding: 28px; font-size: clamp(14px, 2.4vw, 21px); line-height: 1.9; overflow-x: auto;
+    box-shadow: 0 24px 80px rgba(255,176,32,.15);
+  }
+  .dots i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 8px; }
+  .r { background: #ff5f56; } .y { background: #ffbd2e; } .g { background: #39ff8c; }
+  .cmd { color: #39ff8c; } .addr { color: #00e5ff; } .warn { color: #ffb020; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 36px; }
+  .card { border: 2px solid #3a2c12; border-radius: 14px; padding: 22px; background: rgba(23,18,8,.85); }
+  .card h2 { font-size: 20px; text-transform: uppercase; margin-bottom: 10px; }
+  .card p { color: #cfc4ae; line-height: 1.55; font-size: 15px; }
+  .card:nth-child(1) h2 { color: #39ff8c; }
+  .card:nth-child(2) h2 { color: #00e5ff; }
+  .card:nth-child(3) h2 { color: #ffb020; }
+  footer { margin-top: 44px; color: #8f846e; font-size: 14px; line-height: 1.7; }
+  a { color: #ffb020; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Potato Chat &middot; Bot API &middot; Terminal</div>
+  <h1>Potato Bot <span>Terminal</span></h1>
+  <p class="sub">A bot console. Not a login as you. Read and post as your Potato bot from the terminal, dry-run by default, no app clicking.</p>
+
+  <div class="term">
+    <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+    <div><span class="cmd">$</span> python3 potato.py demo</div>
+    <div><span class="cmd">$</span> python3 potato.py groups</div>
+    <div>&nbsp;&nbsp;<span class="addr">group:11370003</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;group1</div>
+    <div>&nbsp;&nbsp;<span class="addr">channel:12345673</span>&nbsp;&nbsp;&nbsp;main channel</div>
+    <div><span class="cmd">$</span> python3 potato.py send --to channel:12345673 "test"</div>
+    <div class="warn">&nbsp;&nbsp;DRY RUN, nothing sent. Add --yes to execute.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>You make the bot</h2>
+      <p>Search @BotFather in Potato, send /newbot, get your token. Setup stores it hidden, mode 600, outside the project. It is never printed.</p>
+    </div>
+    <div class="card">
+      <h2>Dry first, always</h2>
+      <p>Every mutating command previews exactly what would send. Nothing posts until you add --yes. The console starts in DRY mode every time.</p>
+    </div>
+    <div class="card">
+      <h2>Limits, plain</h2>
+      <p>Bot-scoped only. No personal DMs, no history. Updates expire in 24 hours. Tato Talk BotFather support is unverified until tested.</p>
+    </div>
+  </div>
+
+  <footer>
+    Official Bot API docs: <a href="https://www.potato.im/api/bot">potato.im/api/bot</a><br>
+    Python 3 standard library only. MIT license.
+  </footer>
+</div>
+</body>
+</html>
